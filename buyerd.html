@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Buyer Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=New+York:wght@400;500;600;700&family=Acumin+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* [Your existing styles here] */
+  </style>
+</head>
+<body>
+  <!-- [Your existing HTML structure here] -->
+  <script>
+    const token = localStorage.getItem('token');
+    const userEmail = localStorage.getItem('userEmail');
+    if (!token || !userEmail) {
+      window.location.href = 'buyer.html'; // Redirect if not logged in
+    }
+
+    // Fetch products from backend
+    async function fetchProducts() {
+      try {
+        const res = await fetch('http://localhost:8000/products/product_show');
+        const data = await res.json();
+        return data.products || [];
+      } catch (err) {
+        console.error('Error fetching products:', err);
+        return [];
+      }
+    }
+
+    // Fetch orders from backend (filter by user_id if possible)
+    async function fetchOrders() {
+      try {
+        const res = await fetch('http://localhost:8000/orders/show', {
+          headers: { 'Authorization': Bearer ${token} }
+        });
+        const data = await res.json();
+        return (data.orders || []).filter(order => order.user_id === userEmail); // Assuming user_id is email
+      } catch (err) {
+        console.error('Error fetching orders:', err);
+        return [];
+      }
+    }
+
+    // Load wishlist from localStorage, enrich with product data
+    async function loadWishlist() {
+      const wishlistKey = aura_wishlist_${userEmail.toLowerCase()};
+      const wishlistNames = JSON.parse(localStorage.getItem(wishlistKey) || '[]');
+      const products = await fetchProducts();
+      const wishlistData = products.filter(prod => wishlistNames.includes(prod.name));
+      renderItems("wishlist-items", wishlistData);
+    }
+
+    // Load cart (placeholder, similar to wishlist)
+    async function loadCart() {
+      // For now, use localStorage; extend to backend if needed
+      const cartKey = aura_cart_${userEmail.toLowerCase()};
+      const cartNames = JSON.parse(localStorage.getItem(cartKey) || '[]');
+      const products = await fetchProducts();
+      const cartData = products.filter(prod => cartNames.includes(prod.name));
+      renderItems("cart-items", cartData);
+    }
+
+    // Load orders
+    async function loadOrders() {
+      const orders = await fetchOrders();
+      const orderData = orders.map(order => ({
+        name: order.items.map(item => item.product_id).join(', '), // Simplify
+        price: order.items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+        status: order.status,
+        img: 'https://via.placeholder.com/60'
+      }));
+      renderItems("order-items", orderData, true);
+    }
+
+    // Render function (updated)
+    function renderItems(containerId, items, showStatus = false) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <img src="${item.img || 'https://via.placeholder.com/60'}" alt="${item.name}">
+          <div class="item-details">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${item.price ? ₹${item.price} : '—'}</div>
+            ${showStatus ? <div class="item-status">Status: ${item.status}</div> : ""}
+          </div>
+          ${!showStatus ? <div class="item-actions"><button>Add to Cart</button></div> : ""}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Initial load
+    loadWishlist();
+    loadCart();
+    loadOrders();
+
+    // Tab switching (unchanged)
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-section").forEach(section => {
+          section.classList.remove("active");
+        });
+        document.getElementById(tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

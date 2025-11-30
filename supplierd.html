@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Supplier Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=New+York:wght@400;500;600;700&family=Acumin+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Acumin Pro', sans-serif;
+      background: linear-gradient(135deg, #E9EBED 0%, #E5CBC9 30%, #E0B3B3 70%, #D7A1B4 100%);
+      color: #723F3B;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #E5CBC9 0%, #E0B3B3 50%, #D7A1B4 100%);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-family: 'New York', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #723F3B;
+      box-shadow: 0 4px 15px rgba(114,63,59,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header::after { content: '🌸'; margin-left: 10px; }
+
+    /* ===== DASHBOARD ===== */
+    .dashboard {
+      display: flex;
+      margin: 2rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      flex: 1 1 200px;
+      background: rgba(233,235,237,0.9);
+      padding: 2rem 1rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(114,63,59,0.15);
+      min-width: 180px;
+    }
+
+    .sidebar h3 { font-family: 'New York', serif; margin-bottom: 1.5rem; text-align: center; font-weight: 600; }
+
+    .sidebar button {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      background: linear-gradient(45deg, #C2727C, #D7A1B4);
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar button.active, .sidebar button:hover { background: linear-gradient(45deg, #D7A1B4, #C2727C); transform: translateX(5px); }
+
+    /* ===== CONTENT AREA ===== */
+    .content {
+      flex: 3 1 500px;
+      background: rgba(233,235,237,0.8);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 15px 40px rgba(114,63,59,0.15);
+      min-height: 400px;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    h2 { font-family: 'New York', serif; margin-bottom: 1.5rem; }
+
+    /* ===== CARD STYLE ===== */
+    .item-card {
+      background: white;
+      padding: 1rem;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(114,63,59,0.1);
+    }
+
+    .item-card img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; margin-right: 1rem; }
+
+    .item-details { flex: 1; }
+    .item-name { font-weight: 600; }
+    .item-quantity { color: #C2727C; font-weight: 500; }
+
+    .item-actions button {
+      background: linear-gradient(45deg, #C2727C, #D7A1B4);
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .item-actions button:hover { background: linear-gradient(45deg, #D7A1B4, #C2727C); }
+
+    /* ===== ADD PRODUCT FORM ===== */
+    .add-form input, .add-form button {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 10px;
+      border: 2px solid rgba(224,179,179,0.3);
+      font-family: 'Acumin Pro', sans-serif;
+    }
+
+    .add-form button {
+      background: linear-gradient(45deg, #C2727C, #D7A1B4);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .add-form button:hover { background: linear-gradient(45deg, #D7A1B4, #C2727C); }
+
+    @media(max-width: 768px){ .dashboard { flex-direction: column; } .sidebar, .content { flex: 1 1 100%; } }
+
+  </style>
+</head>
+<body>
+
+<header>
+  Aura | Supplier Dashboard
+</header>
+
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>Navigation</h3>
+    <button class="tab-btn active" data-tab="stock">Stock Updates</button>
+    <button class="tab-btn" data-tab="add-product">Add Product</button>
+    <button class="tab-btn" data-tab="orders">Orders Received</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Stock Updates -->
+    <div class="tab-section active" id="stock">
+      <h2>Stock Updates</h2>
+      <div id="stock-items"></div>
+    </div>
+
+    <!-- Add Product -->
+    <div class="tab-section" id="add-product">
+      <h2>Add New Product</h2>
+      <form class="add-form" id="add-product-form">
+        <input type="text" id="prod-name" placeholder="Product Name" required>
+        <input type="number" id="prod-quantity" placeholder="Quantity" required>
+        <input type="text" id="prod-price" placeholder="Price" required>
+        <input type="url" id="prod-img" placeholder="Image URL">
+        <button type="submit">Add Product</button>
+      </form>
+    </div>
+
+    <!-- Orders Received -->
+    <div class="tab-section" id="orders">
+      <h2>Orders Received</h2>
+      <div id="order-items"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Placeholder Data
+  let stockData = [
+    { name: "Rose Lipstick", quantity: 25, img: "https://via.placeholder.com/60" },
+    { name: "Blush Palette", quantity: 10, img: "https://via.placeholder.com/60" }
+  ];
+
+  let ordersData = [
+    { name: "Matte Lipstick", quantity: 2, img: "https://via.placeholder.com/60", buyer: "Alice" },
+    { name: "Highlighter", quantity: 1, img: "https://via.placeholder.com/60", buyer: "Bob" }
+  ];
+
+  // Render function
+  function renderItems(containerId, items, showBuyer=false){
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <div class="item-details">
+          <div class="item-name">${item.name}</div>
+          <div class="item-quantity">Quantity: ${item.quantity}</div>
+          ${showBuyer ? `<div class="item-buyer">Buyer: ${item.buyer}</div>` : ""}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  renderItems("stock-items", stockData);
+  renderItems("order-items", ordersData, true);
+
+  // Add Product
+  const addForm = document.getElementById("add-product-form");
+  addForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("prod-name").value;
+    const quantity = document.getElementById("prod-quantity").value;
+    const price = document.getElementById("prod-price").value;
+    const img = document.getElementById("prod-img").value || "https://via.placeholder.com/60";
+    stockData.push({ name, quantity, img });
+    renderItems("stock-items", stockData);
+    addForm.reset();
+    alert(`Product "${name}" added to stock!`);
+  });
+
+  // Tab switching
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".tab-section").forEach(section => section.classList.remove("active"));
+      document.getElementById(tab).classList.add("active");
+    });
+  });
+
+</script>
+
+</body>
+</html>

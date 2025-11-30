@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Supplier Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=New+York:wght@400;500;600;700&family=Acumin+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* [Your existing styles here] */
+  </style>
+</head>
+<body>
+  <!-- [Your existing HTML structure here] -->
+  <script>
+    // [Your existing script, with additions for backend integration:]
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      if (!validateEmail(email)) return showAlert('Please enter a valid email (user@example.com)');
+      if (!validatePassword(password)) return showAlert('Password must be exactly 5 characters');
+      
+      fetch('http://localhost:8000/users/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email, password})
+      })
+      .then(async res => {
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('token', data.access_token || 'dummy-token');
+          localStorage.setItem('userEmail', email);
+          window.location.href = 'supplierd.html';
+        } else {
+          throw new Error(data.detail || 'Login failed');
+        }
+      })
+      .catch(err => showAlert(err.message));
+    });
+
+    registerForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const company = document.getElementById('company').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const password = document.getElementById('password').value;
+      if (name.trim().length < 2) return showAlert('Please enter your full name');
+      if (company.trim().length < 2) return showAlert('Please enter your company name');
+      if (!validateEmail(email)) return showAlert('Please enter a valid email (user@example.com)');
+      if (!/^\d{10}$/.test(phone)) return showAlert('Please enter a 10-digit phone number');
+      if (!validatePassword(password)) return showAlert('Password must be exactly 5 characters');
+      
+      fetch('http://localhost:8000/users/register', {
+        method

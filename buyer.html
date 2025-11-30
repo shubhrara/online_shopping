@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Buyer Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=New+York:wght@400;500;600;700&family=Acumin+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ====== RESET ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Acumin Pro', sans-serif;
+      background: linear-gradient(135deg, #E9EBED 0%, #E5CBC9 30%, #E0B3B3 70%, #D7A1B4 100%);
+      color: #723F3B;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(114,63,59,0.05)"/><circle cx="75" cy="75" r="1" fill="rgba(114,63,59,0.05)"/><circle cx="50" cy="10" r="0.5" fill="rgba(114,63,59,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.4;
+      z-index: 1;
+    }
+
+    /* ====== HEADER ====== */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #E5CBC9 0%, #E0B3B3 50%, #D7A1B4 100%);
+      padding: 1.5rem 0;
+      box-shadow: 0 4px 20px rgba(114,63,59,0.15);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .header h1 {
+      font-family: 'New York', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #723F3B;
+      text-align: center;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px rgba(114,63,59,0.1);
+      position: relative;
+    }
+
+    .header h1::after {
+      content: '🌸';
+      position: absolute;
+      right: calc(50% - 200px);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+
+    .nav {
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+
+    .nav a {
+      margin: 0 1.5rem;
+      text-decoration: none;
+      color: #723F3B;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav a:hover {
+      color: #C2727C;
+      transform: translateY(-2px);
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 50%;
+      background: linear-gradient(45deg, #C2727C, #D7A1B4);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ====== MAIN CONTAINER ====== */
+    .main-container {
+      position: relative;
+      z-index: 2;
+      margin-top: 8rem;
+      width: 100%;
+      max-width: 450px;
+      padding: 0 2rem;
+    }
+
+    .container {
+      background: linear-gradient(135deg, #E9EBED 0%, #E5CBC9 100%);
+      padding: 3rem 2.5rem;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(114,63,59,0.2);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(224,179,179,0.3);
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(45deg, #C2727C, #D7A1B4, #E0B3B3);
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(114,63,59,0.25);
+    }
+
+    /* ====== FORM TITLE ====== */
+    .form-title {
+      font-family: 'New York', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #723F3B;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 4px rgba(114,63,59,0.2);
+      position: relative;
+    }
+
+    .form-title::before {
+      content: '🌹';
+      position: absolute;
+      left: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+      opacity: 0.6;
+    }
+
+    .form-title::after {
+      content: '🌹';
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+      opacity: 0.6;
+    }
+
+    /* ====== FORMS ====== */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      opacity: 0.6;
+      z-index: 2;
+    }
+
+    .form-group.email::before {
+      content: '📧';
+    }
+
+    .form-group.password::before {
+      content: '🔒';
+    }
+
+    .form-group.name::before {
+      content: '👤';
+    }
+
+    .form-group.phone::before {
+      content: '📱';
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid rgba(224,179,179,0.3);
+      border-radius: 15px;
+      font-family: 'Acumin Pro', sans-serif;
+      font-size: 1rem;
+      color: #723F3B;
+      background: rgba(233,235,237,0.8);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-input:focus {
+      border-color: #C2727C;
+      outline: none;
+      box-shadow: 0 0 15px rgba(194,114,124,0.3);
+      background: rgba(233,235,237,0.95);
+      transform: translateY(-2px);
+    }
+
+    .form-input::placeholder {
+      color: rgba(114,63,59,0.6);
+      font-family: 'Acumin Pro', sans-serif;
+    }
+
+    /* ====== BUTTONS ====== */
+    .btn {
+      background: linear-gradient(45deg, #C2727C, #D7A1B4);
+      color: white;
+      border: none;
+      padding: 1.2rem 2rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(194,114,124,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(194,114,124,0.4);
+      background: linear-gradient(45deg, #D7A1B4, #C2727C);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* ====== TOGGLE TEXT ====== */
+    .toggle {
+      margin-top: 2rem;
+      font-family: 'Acumin Pro', sans-serif;
+      font-size: 1rem;
+      color: rgba(114,63,59,0.8);
+      animation: fadeInUp 0.6s ease-out 0.3s both;
+    }
+
+    .toggle span {
+      color: #C2727C;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .toggle span:hover {
+      color: #723F3B;
+      transform: translateY(-1px);
+    }
+
+    .toggle span::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1px;
+      bottom: -2px;
+      left: 0;
+      background: #C2727C;
+      transition: width 0.3s ease;
+    }
+
+    .toggle span:hover::after {
+      width: 100%;
+    }
+
+    /* ====== HIDDEN STATE ====== */
+    .hidden {
+      display: none;
+    }
+
+    /* ====== ANIMATIONS ====== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ====== RESPONSIVE DESIGN ====== */
+    @media (max-width: 768px) {
+      .main-container {
+        margin-top: 6rem;
+        padding: 0 1rem;
+      }
+
+      .container {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+      }
+
+      .form-title {
+        font-size: 1.8rem;
+      }
+
+      .form-title::before,
+      .form-title::after {
+        display: none;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .header h1::after {
+        display: none;
+      }
+
+      .nav a {
+        margin: 0 1rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-container {
+        margin-top: 5rem;
+      }
+
+      .container {
+        padding: 1.5rem 1rem;
+      }
+
+      .form-title {
+        font-size: 1.6rem;
+      }
+
+      .form-input {
+        padding: 0.8rem 0.8rem 0.8rem 2.5rem;
+      }
+
+      .btn {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* ====== LOADING ANIMATION ====== */
+    .loading {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .loaded {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>Aura</h1>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="landing.html">Sign In</a>
+      <a href="supplier.html">Supplier</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="main-container">
+    <div class="container">
+      
+      <h2 class="form-title" id="form-title">Buyer Login</h2>
+
+      <!-- LOGIN FORM -->
+      <form class="form" id="login-form">
+        <div class="form-group email">
+          <input type="email" id="login-email" class="form-input" placeholder="Enter your email address" required>
+        </div>
+        <div class="form-group password">
+          <input type="password" id="login-password" class="form-input" placeholder="Enter your password (5 characters)" minlength="5" maxlength="5" required>
+        </div>
+        <button type="submit" class="btn">Login to Aura</button>
+        <p class="toggle">Don't have an account? <span onclick="toggleForm()">Create Account</span></p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form class="form hidden" id="register-form">
+        <div class="form-group name">
+          <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group email">
+          <input type="email" id="email" class="form-input" placeholder="Enter your email address" required>
+        </div>
+        <div class="form-group phone">
+          <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+        </div>
+        <div class="form-group password">
+          <input type="password" id="password" class="form-input" placeholder="Create a password (exactly 5 characters)" minlength="5" maxlength="5" required>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+        <p class="toggle">Already have an account? <span onclick="toggleForm()">Sign In</span></p>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    // Form elements
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const formTitle = document.getElementById('form-title');
+
+    // Email validation function
+    function validateEmail(email) {
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return emailRegex.test(email);
+    }
+
+    // Password validation function
+    function validatePassword(password) {
+      return password.length === 5;
+    }
+
+    // Show custom alert with KSK BEAUTY styling
+    function showAlert(message, type = 'error') {
+      // Create custom alert element
+      const alertDiv = document.createElement('div');
+      alertDiv.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #E9EBED 0%, #E5CBC9 100%);
+        color: #723F3B;
+        padding: 2rem 3rem;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(114,63,59,0.3);
+        border: 2px solid ${type === 'error' ? '#C2727C' : '#D7A1B4'};
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-align: center;
+        z-index: 10000;
+        animation: fadeInUp 0.5s ease-out;
+        max-width: 400px;
+        backdrop-filter: blur(10px);
+      `;
+      
+      alertDiv.innerHTML = `
+        <div style="margin-bottom: 1rem; font-size: 2rem;">${type === 'error' ? '⚠' : '✅'}</div>
+        <div>${message}</div>
+        <button onclick="this.parentElement.remove()" style="
+          margin-top: 1rem;
+          background: linear-gradient(45deg, #C2727C, #D7A1B4);
+          color: white;
+          border: none;
+          padding: 0.8rem 2rem;
+          border-radius: 25px;
+          font-family: 'Poppins', sans-serif;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          Got it!
+        </button>
+      `;
+      
+      document.body.appendChild(alertDiv);
+      
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        if (alertDiv.parentElement) {
+          alertDiv.remove();
+        }
+      }, 5000);
+    }
+
+    // Toggle between login and register forms
+    function toggleForm() {
+      loginForm.classList.toggle('hidden');
+      registerForm.classList.toggle('hidden');
+      
+      if (loginForm.classList.contains('hidden')) {
+        formTitle.textContent = 'Create Account';
+        formTitle.style.animation = 'fadeInUp 0.6s ease-out';
+      } else {
+        formTitle.textContent = 'Buyer Login';
+        formTitle.style.animation = 'fadeInUp 0.6s ease-out';
+      }
+    }
+
+    // Form submission handlers
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      // Validate email format
+      if (!validateEmail(email)) {
+        showAlert('Please enter a valid email address in the format: user@example.com', 'error');
+        return;
+      }
+      
+      // Validate password length
+      if (!validatePassword(password)) {
+        showAlert('Password must be exactly 5 characters long', 'error');
+        return;
+      }
+      
+      // Add loading state
+      const btn = this.querySelector('.btn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Signing In...';
+      btn.style.opacity = '0.7';
+      
+      // Simulate login process
+      setTimeout(() => {
+        // Persist login state
+        localStorage.setItem('aura_isLoggedIn', 'true');
+        localStorage.setItem('aura_userEmail', email);
+        if (!localStorage.getItem('aura_wishlist')) {
+          localStorage.setItem('aura_wishlist', JSON.stringify([]));
+        }
+        showAlert(Welcome back! Successfully logged in as: ${email}, 'success');
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        // Redirect to buyer dashboard
+        window.location.href = 'buyerd.html';
+      }, 1200);
+    });
+
+    registerForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const password = document.getElementById('password').value;
+      
+      // Validate email format
+      if (!validateEmail(email)) {
+        showAlert('Please enter a valid email address in the format: user@example.com', 'error');
+        return;
+      }
+      
+      // Validate password length
+      if (!validatePassword(password)) {
+        showAlert('Password must be exactly 5 characters long', 'error');
+        return;
+      }
+      
+      // Validate phone number (10 digits)
+      if (phone.length !== 10 || !/^\d{10}$/.test(phone)) {
+        showAlert('Please enter a valid 10-digit phone number', 'error');
+        return;
+      }
+      
+      // Validate name (not empty)
+      if (name.trim().length < 2) {
+        showAlert('Please enter your full name (at least 2 characters)', 'error');
+        return;
+      }
+      
+      // Add loading state
+      const btn = this.querySelector('.btn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Creating Account...';
+      btn.style.opacity = '0.7';
+      
+      // Simulate registration process
+      setTimeout(() => {
+        // Persist login state
+        localStorage.setItem('aura_isLoggedIn', 'true');
+        localStorage.setItem('aura_userEmail', email);
+        if (!localStorage.getItem('aura_wishlist')) {
+          localStorage.setItem('aura_wishlist', JSON.stringify([]));
+        }
+        showAlert(Welcome to Aura, ${name}! Your account has been created successfully., 'success');
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        
+        // Switch to login form
+        toggleForm();
+        
+        // Pre-fill email in login form
+        document.getElementById('login-email').value = email;
+        
+        // Auto-redirect after short delay
+        setTimeout(() => { window.location.href = 'buyerd.html'; }, 1000);
+      }, 1000);
+    });
+
+    // Add smooth loading animation
+    window.addEventListener('load', () => {
+      document.body.classList.remove('loading');
+      document.body.classList.add('loaded');
+    });
+
+    // Add input focus animations and real-time validation
+    document.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'scale(1.02)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'scale(1)';
+        
+        // Real-time validation on blur
+        if (this.type === 'email') {
+          if (this.value && !validateEmail(this.value)) {
+            this.style.borderColor = '#C2727C';
+            this.style.boxShadow = '0 0 15px rgba(194,114,124,0.3)';
+          } else {
+            this.style.borderColor = 'rgba(224,179,179,0.3)';
+            this.style.boxShadow = 'none';
+          }
+        }
+        
+        if (this.type === 'password') {
+          if (this.value && !validatePassword(this.value)) {
+            this.style.borderColor = '#C2727C';
+            this.style.boxShadow = '0 0 15px rgba(194,114,124,0.3)';
+          } else {
+            this.style.borderColor = 'rgba(224,179,179,0.3)';
+            this.style.boxShadow = 'none';
+          }
+        }
+      });
+      
+      // Real-time character limit for password
+      if (input.type === 'password') {
+        input.addEventListener('input', function() {
+          if (this.value.length > 5) {
+            this.value = this.value.slice(0, 5);
+            showAlert('Password must be exactly 5 characters', 'error');
+          }
+        });
+      }
+    });
+
+    // Add parallax effect to background
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const header = document.querySelector('.header');
+      if (header) {
+        header.style.transform = translateY(${scrolled * 0.5}px);
+      }
+    });
+
+    // Add keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && e.target.classList.contains('form-input')) {
+        const form = e.target.closest('form');
+        if (form) {
+          const submitBtn = form.querySelector('.btn');
+          submitBtn.click();
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

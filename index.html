@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Beauty Redefined</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=New+York:wght@400;500;600;700&family=Acumin+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* [Your existing styles here] */
+  </style>
+</head>
+<body>
+  <!-- [Your existing HTML structure here, but replace static product grid with:] -->
+  <section class="products">
+    <h3>✨ Our Signature Collection</h3>
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+  <!-- [Rest of HTML] -->
+  <script>
+    // [Your existing script, with additions:]
+    async function loadProducts() {
+      try {
+        const res = await fetch('http://localhost:8000/products/product_show');
+        const data = await res.json();
+        const products = data.products || [];
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = '';
+        products.forEach(prod => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="card-heart" onclick="addToWishlist('${prod.name}', this)">
+              <svg viewBox="0 0 24 24">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <img src="${prod.img || 'https://via.placeholder.com/200'}" alt="${prod.name}">
+            <h4>${prod.name}</h4>
+            <p>₹${prod.price}</p>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Error loading products:', err);
+        // Fallback to static if needed
+      }
+    }
+    loadProducts();
+    // [Rest of your script unchanged]
+  </script>
+</body>
+</html>
